@@ -148,9 +148,9 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);background:v
   <h2>Who can use the bot</h2>
   <p>Most replies are private: only you see them, unless the command has a <code>public</code> option and you set it to True.</p>
   <div class="rules">
-   <div class="rule"><i class="role r-everyone">Everyone</i><h3>Any member with a role</h3><p>Lookups, heatmaps, items, reputation, leaderboards, the token shop, revives and requests.</p></div>
+   <div class="rule"><i class="role r-everyone">Everyone</i><h3>Any member with a role</h3><p>Lookups, heatmaps, items, reputation, leaderboards, the token shop, revives, requests and reminders.</p></div>
    <div class="rule"><i class="role r-titan">Titan</i><h3>Running the cartel</h3><p>Flags, tokens, the shop, the Secret Santa, API keys, bot settings, blocking and audits. Titan can never be blocked.</p></div>
-   <div class="rule"><i class="role r-tc">Titan &amp; Colossus</i><h3>War targets</h3><p>Adding and removing tracked targets in the stakeout channel.</p></div>
+   <div class="rule"><i class="role r-tc">Titan &amp; Colossus</i><h3>War targets and loans</h3><p>Adding and removing tracked targets in the stakeout channel, and the cash loans.</p></div>
    <div class="rule"><i class="role r-auto">Not allowed</i><h3>Guests and no roles</h3><p>Guests, anyone with no roles, and anyone blocked with /block can't use the bot. The Secret Santa panel is the one exception: Guests can join it.</p></div>
   </div>
   <div class="matrix">
@@ -167,7 +167,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);background:v
 {
 const E = 'everyone', T = 'titan', TC = 'tc', A = 'auto';
 const ROLE = {everyone:['Everyone','r-everyone'], titan:['Titan','r-titan'], tc:['Titan & Colossus','r-tc'], auto:['Automatic','r-auto']};
-const CATS = ['War', 'Players', 'Items', 'Cartel reputation', 'Tokens & shop', 'Leaderboards', 'Requests & revives', 'Secret Santa', 'Alerts & logs', 'Admin'];
+const CATS = ['War', 'Players', 'Items', 'Cartel reputation', 'Tokens & shop', 'Leaderboards', 'Requests & revives', 'Loans & reminders', 'Secret Santa', 'Alerts & logs', 'Admin'];
 const RED = '#e8251a', GREEN = '#2ecc71', BLUE = '#3498db', GOLD = '#f1c40f', ORANGE = '#e67e22', GREY = '#95a5a6';
 
 const D = [
@@ -346,6 +346,22 @@ const D = [
 {id:'chat-relay', n:'In-game chat relay', cat:'Requests & revives', who:A, where:'#in-game-cartel-chat · global · trade', s:'Cartel, global and trade chat copied into Discord.',
  d:'Updated about once a minute, from when the bot starts. It only goes one way: you can\'t reply into the game from Discord.',
  ex:{msg:'**PLAYER_TWO**: anyone selling bricks?\n**DAN**: check the trade channel'}},
+// ---------------- Loans & reminders ----------------
+{id:'loans', n:'Cash loans', cat:'Loans & reminders', who:TC, where:'#cartel-loans', s:'Record cash lent out, and mark it paid back.',
+ d:'Press ➕ New loan and fill in who borrowed it (name, ID or profile link), the amount (550M, 1B, 25,000,000), when it\'s due (5 days, 1 week or a date) and a note. Each loan gets its own card linked to their profile, which stays in the channel as the history. The panel listing every loan still out, with the total owed, always stays at the bottom of the channel.',
+ o:[['Who borrowed it','Name, ID or profile link'],['Amount','e.g. 550M, 1B or 25,000,000'],['Due','Optional: 5 days, 1 week (from when it was lent) or 03/09/2026'],['Lent on','Leave empty for right now, or the real date for an old loan, e.g. 29/08/2026 21:28 (UTC)'],['Note','Optional']],
+ ex:{e:{c:GOLD, t:'💸 Loan #3: APOCALIPSIS', d:'**Amount:** £550,000,000 (550M)\n**Paid back:** £250,000,000 (250M) · **Still owed:** £300,000,000 (300M)\n**Lent:** 12 December 2026 12:23 (2 hours ago) by @DAN\n**Due:** 17 December 2026 (in 5 days)\n\n💷 £250,000,000 (250M) paid back 12 December 2026 14:02 · marked by @DAN', f:'ID 501'}, b:['g:✅ Paid in full','p:💷 Part payment','✏️ Edit','↩️ Undo last payment','👤 View Profile']},
+ tip:'Paid cards turn green and keep their history. A loan past its due date turns red and whoever lent it gets a DM. Deleting a card deletes that loan.'},
+{id:'loans-panel', n:'Loans panel', cat:'Loans & reminders', who:A, where:'#cartel-loans', s:'Every loan still out, always at the bottom.',
+ d:'Whenever anything is posted in the channel, the panel moves back underneath it. Overdue loans are listed first; each number jumps to its card.',
+ ex:{e:{c:BLUE, t:'💰 Cartel cash loans', d:'Press **➕ New loan** to record cash lent out of the cartel.\n\n**Still out: 2 loans · £1,300,000,000 (1.3B)**\n⏰ #2 **CODEXX** · £1,000,000,000 (1B) · due 2 days ago · lent 1 week ago\n• #3 **APOCALIPSIS** · £300,000,000 (300M) · due in 5 days · lent 2 hours ago', fl:[['✅ Paid back','4 loans · £7,400,000,000 (7.4B)']], f:'Titan & Colossus: add loans and mark them paid · ⏰ = past its due date'}, b:['g:➕ New loan']}},
+{id:'remindme', n:'/remindme', cat:'Loans & reminders', who:E, where:'any channel, then DMs', priv:1, s:'The bot DMs you a reminder later.',
+ d:'Type the message and when. Suggestions show the exact time as you type. If your DMs are closed, the reminder is posted for you in the channel you set it in. Up to 25 each, a year ahead at most.',
+ o:[['message','What to remind you about'],['when','4 days, 1 week, 5 hours, 1w 2d, 2h30m, or a date like 03/09/2026 18:30 (UTC)']],
+ ex:{dm:1, e:{c:'#9b59b6', t:'⏰ Reminder', d:'Chase CODEXX for the 1B loan', fl:[['Set','8 December 2026 21:40 (4 days ago) in #general']]}}},
+{id:'reminders', n:'/reminders', cat:'Loans & reminders', who:E, where:'any channel', priv:1, s:'Your reminders waiting, and cancel them.',
+ d:'Lists your reminders with when they\'re due, and a menu to cancel one.',
+ ex:{e:{c:'#9b59b6', t:'⏰ Your reminders (2 of 25)', d:'**16 December 2026 20:30** (in 4 days)\nChase CODEXX for the 1B loan\n\n**19 December 2026 09:00** (in 1 week)\nSecret Santa gifts'}}},
 // ---------------- Secret Santa ----------------
 {id:'secret-santa', n:'Secret Santa panel', cat:'Secret Santa', who:E, where:'#secret-santa', s:'Join the gift swap, change your wish list, or leave.',
  d:'Press Enter Secret Santa and fill in your player ID and wish list (press it again to change it). Leave takes you out before the draw. After the draw you get a DM with who you\'re buying for, and Who do I have? shows it again. Guests can join this one.',
