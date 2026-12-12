@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVERSEER bot guide</title>
+<meta name="claude:search" content="A searchable guide to the OVERSEER Discord bot for a Cartel Empire cartel: every command, button, panel and automatic post, grouped by category. Each entry says who can use it, where, what its options mean and shows an example reply styled like a Discord message. A dark control-room style help centre, like a bot's command reference or documentation site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--panel2:light-dark(#eef1f3,#1c2024);
+--ink:light-dark(#0d0f11,#f2f4f5);--muted:light-dark(#4a535b,#a8b1b9);--line:light-dark(#b9c2c9,#343b42);
+--red:#e8251a;--redink:light-dark(#c01a10,#ff5a4f);--redsoft:light-dark(#fde4e2,#3a1714);
+--embed:light-dark(#f2f3f5,#2b2d31);--chat:light-dark(#ffffff,#313338);--chatink:light-dark(#2e3338,#dbdee1);
+--blurple:#5865f2;--link:light-dark(#0b63c4,#4fa3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:#16191c;color:#f2f4f5;padding-bottom:28px}
+.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.eye{width:52px;height:52px;flex:none}
+h1{font-size:clamp(32px,5vw,52px)}
+.lede{color:#c7cfd6;max-width:62ch;margin:12px 0 22px;font-size:17px}
+.search{display:flex;gap:10px;align-items:center;background:#22272c;border:2px solid #3a424a;border-radius:14px;padding:4px 6px 4px 16px;max-width:760px}
+.search:focus-within{border-color:var(--red)}
+.search svg{flex:none;color:#a8b1b9}
+#q{flex:1;background:transparent;border:0;color:#fff;font:16px Inter,sans-serif;padding:12px 4px;outline:none}
+#q::placeholder{color:#8d969e}
+kbd{font:13px Inter,sans-serif;color:#a8b1b9;border:1px solid #3a424a;border-radius:6px;padding:2px 7px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid #3a424a;background:transparent;color:#d9dfe4;border-radius:999px;padding:9px 14px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:focus-visible,.item:focus-visible,button:focus-visible{outline:3px solid var(--redink);outline-offset:2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#c7cfd6}
+.legend span{display:flex;gap:6px;align-items:center}
+.role{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.r-everyone{background:light-dark(#dff3e6,#163322);color:light-dark(#0e5a2b,#7fe0a3)}
+.r-titan{background:var(--redsoft);color:var(--redink)}
+.r-tc{background:light-dark(#fff0d6,#3a2a10);color:light-dark(#8a4b00,#ffbe5c)}
+.r-auto{background:light-dark(#e3e8ec,#2a3036);color:light-dark(#38424b,#c3ccd3)}
+header .role{box-shadow:0 0 0 1px #3a424a}
+main.band{padding-top:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px}
+.list{display:flex;flex-direction:column;gap:6px}
+.cat{font:600 14px Inter,sans-serif;color:var(--muted);margin:18px 0 4px}
+.cat:first-child{margin-top:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);cursor:pointer;font:inherit}
+.item:hover{border-color:var(--muted)}
+.item[aria-current=true]{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.item b{font:600 15px "Inter Tight",Inter,sans-serif}
+.item small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.4}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.detail{position:sticky;top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:22px;max-height:calc(100vh - 32px);overflow:auto}
+.detail h2{font-size:clamp(26px,3vw,34px);overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.where{font-size:14px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.detail p{margin:10px 0}
+.detail h3{font-size:15px;margin:20px 0 8px;color:var(--muted);font-family:Inter,sans-serif;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600;width:1%}
+td code,.tip code{font-size:14px}
+code{background:var(--panel);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.tip{background:var(--redsoft);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.copy{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.titlerow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+/* Discord-style example */
+.chatbox{background:var(--chat);color:var(--chatink);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;border:1px solid var(--line)}
+.who{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.who .bot{color:#f23f43;font-weight:600}
+.app{background:var(--blurple);color:#fff;font-size:11px;font-weight:600;border-radius:4px;padding:1px 5px}
+.when{color:var(--muted);font-size:12px}
+.priv{color:var(--muted);font-size:13px;margin-bottom:6px}
+.msg{margin:4px 0 6px;white-space:pre-line}
+.embed{background:var(--embed);border-left:4px solid var(--c,#5865f2);border-radius:4px;padding:10px 14px 12px;margin-top:6px;max-width:520px}
+.embed .t{font-weight:600;color:var(--ink);margin-bottom:4px}
+.embed .d{white-space:pre-line}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin-top:8px}
+.fields .full{grid-column:1/-1}
+.fields b{display:block;color:var(--ink);font-size:14px}
+.fields div{white-space:pre-line;font-size:14px}
+.foot{font-size:12px;color:var(--muted);margin-top:8px}
+.small{font-size:13px;color:var(--muted)}
+.mention{background:light-dark(#e6e8fd,#3c4270);color:light-dark(#4752c4,#c9cdfb);border-radius:3px;padding:0 2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns span{background:light-dark(#e3e5e8,#4e5058);color:var(--chatink);border-radius:4px;padding:5px 12px;font-size:14px;font-weight:500}
+.btns span.p{background:var(--blurple);color:#fff}.btns span.g{background:#248046;color:#fff}.btns span.r{background:#da373c;color:#fff}
+.pic{margin-top:8px;border-radius:6px;overflow:hidden;background:#1a1a19;max-width:520px}
+.pic svg{display:block;width:100%;height:auto}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+/* lower sections */
+.lower{background:var(--panel)}
+.lower h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.matrix thead td{font-weight:600;color:var(--muted);border-top:0}
+.rule{background:var(--bg);border-radius:14px;padding:18px}
+.rule h3{font-size:19px;margin:10px 0 6px}
+.rule p{margin:0;color:var(--muted)}
+.matrix{margin-top:28px;overflow-x:auto;background:var(--bg);border-radius:14px;padding:6px 14px}
+.matrix td{padding:9px 8px}
+.matrix td:first-child{white-space:normal;width:auto}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);background:var(--bg)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.detail{position:static;max-height:none;padding:16px;margin:2px 0 8px}}
+@media(prefers-reduced-motion:no-preference){.item,.chip{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <svg class="eye" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#0b0c0e" stroke="#3a424a"/><path d="M8 26c5-8 11-12 18-12s13 4 18 12c-5 8-11 12-18 12S13 34 8 26z" fill="#1c1012" stroke="#e8251a" stroke-width="2"/><circle cx="26" cy="26" r="7.5" fill="#e8251a"/><circle cx="26" cy="26" r="3" fill="#0b0c0e"/><circle cx="23.5" cy="23.5" r="1.6" fill="#ffd1cc"/></svg>
+   <h1>OVERSEER bot guide</h1>
+  </div>
+  <p class="lede">Everything the bot does in the Titan Discord: every command, button and automatic post, who can use it, where, and what it replies with. Search for anything, or pick a category.</p>
+  <label class="search" for="q">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Search commands, e.g. heatmap, tokens, revive, war" autocomplete="off">
+   <kbd>/</kbd>
+  </label>
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="legend">
+   <span><i class="role r-everyone">Everyone</i> any member (not Guests)</span>
+   <span><i class="role r-titan">Titan</i> Titan role only</span>
+   <span><i class="role r-tc">Titan &amp; Colossus</i> either role</span>
+   <span><i class="role r-auto">Automatic</i> the bot posts it by itself</span>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap grid">
+  <section aria-label="Commands and features">
+   <p class="count" id="count"></p>
+   <div class="list" id="list"></div>
+  </section>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+ </div>
+</main>
+
+<section class="band lower" id="access">
+ <div class="wrap">
+  <h2>Who can use the bot</h2>
+  <p>Most replies are private: only you see them, unless the command has a <code>public</code> option and you set it to True.</p>
+  <div class="rules">
+   <div class="rule"><i class="role r-everyone">Everyone</i><h3>Any member with a role</h3><p>Lookups, heatmaps, items, reputation, leaderboards, the token shop, revives and requests.</p></div>
+   <div class="rule"><i class="role r-titan">Titan</i><h3>Running the cartel</h3><p>Flags, tokens, the shop, the Secret Santa, API keys, bot settings, blocking and audits. Titan can never be blocked.</p></div>
+   <div class="rule"><i class="role r-tc">Titan &amp; Colossus</i><h3>War targets</h3><p>Adding and removing tracked targets in the stakeout channel.</p></div>
+   <div class="rule"><i class="role r-auto">Not allowed</i><h3>Guests and no roles</h3><p>Guests, anyone with no roles, and anyone blocked with /block can't use the bot. The Secret Santa panel is the one exception: Guests can join it.</p></div>
+  </div>
+  <div class="matrix">
+   <table>
+    <thead><tr><td>Area</td><td>Everyone</td><td>Titan</td><td>Titan &amp; Colossus</td></tr></thead>
+    <tbody id="matrix"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">Examples on this page use made-up players and numbers. Times show the way Discord shows them, in your own time zone. Questions or something not working: ask DAN.</div></footer>
+
+<script>
+{
+const E = 'everyone', T = 'titan', TC = 'tc', A = 'auto';
+const ROLE = {everyone:['Everyone','r-everyone'], titan:['Titan','r-titan'], tc:['Titan & Colossus','r-tc'], auto:['Automatic','r-auto']};
+const CATS = ['War', 'Players', 'Items', 'Cartel reputation', 'Tokens & shop', 'Leaderboards', 'Requests & revives', 'Secret Santa', 'Alerts & logs', 'Admin'];
+const RED = '#e8251a', GREEN = '#2ecc71', BLUE = '#3498db', GOLD = '#f1c40f', ORANGE = '#e67e22', GREY = '#95a5a6';
+
+const D = [
+// ---------------- War ----------------
+{id:'target', n:'/target', cat:'War', who:TC, where:'#stakeout-bot', s:'Start tracking a player as a war target.',
+ d:'Adds a player to the war targets list. The bot checks every target about every 3 seconds and posts when they go in or out of hospital.',
+ o:[['user_id','Their player ID, the number at the end of their profile link']],
+ ex:{msg:'🎯 Now tracking **RIVAL_ONE** (ID 48213) · Lvl 54 · Rival Cartel'}},
+{id:'targetremove', n:'/targetremove', cat:'War', who:TC, where:'#stakeout-bot', s:'Stop tracking a war target.',
+ d:'Takes a player off the war targets list. Names are suggested as you type.',
+ o:[['user_id','The target to remove (start typing their name or ID)']],
+ ex:{msg:'Stopped tracking **RIVAL_ONE** (ID 48213).'}},
+{id:'targets', n:'/targets', cat:'War', who:E, where:'#stakeout-bot', priv:1, s:'Every tracked target and their status right now.',
+ d:'Lists all the war targets with whether they are in hospital and when they get out.',
+ ex:{e:{c:RED, t:'🎯 War targets (3)', d:'🏥 **RIVAL_ONE** · in hospital, out in 12 minutes 🔔\n🟢 **RIVAL_TWO** · out of hospital\n🏥 **RIVAL_THREE** · in hospital, out in 1 hour', f:'🔔 = you get a DM when they leave hospital'}}},
+{id:'notifyme', n:'/notifyme', cat:'War', who:E, where:'#stakeout-bot', s:'Get a DM whenever a target leaves hospital.',
+ d:'Run it once to get a private DM every time that target leaves hospital. Run it again on the same target to stop.',
+ o:[['target','A tracked target (start typing their name or ID)']],
+ ex:{priv:1, msg:"🔔 You'll get a DM whenever **RIVAL_ONE** leaves hospital. Run /notifyme on them again to stop."}},
+{id:'target-alerts', n:'Target alerts', cat:'War', who:A, where:'#stakeout-bot', s:'Posts when a target leaves or enters hospital.',
+ d:'Leaving hospital pings @Stakeout with how long they were in and a View Profile button. Going into hospital and other changes are posted without a ping.',
+ ex:{msg:'@Stakeout', e:{c:GREEN, t:'🟢 RIVAL_ONE is out of hospital', d:'Was in hospital for 34 minutes\nLvl 54 · Rival Cartel', f:'ID 48213'}, b:['View Profile']}},
+{id:'war-alerts', n:'War alerts', cat:'War', who:A, where:'#important-info', s:'@everyone the moment a Territory War starts.',
+ d:'When one of us starts a Territory War, or another cartel attacks us, the bot pings @everyone to get on the wall, with a button straight to the war page.',
+ ex:{msg:'@everyone ⚔️ **A war has started!** Get on the wall as soon as possible!', e:{c:RED, t:'⚔️ War started: Maquina Vieja', d:'**DAN** started a Territory War for **Maquina Vieja** against **Rival Cartel**.\n\n🧱 **Get on the wall as soon as possible!**\nStarted 1 minute ago'}, b:['🧱 Go to the wall']}},
+{id:'war-dashboard', n:'War dashboard', cat:'War', who:A, where:'#war-dashboard', s:'A live scoreboard while a war is on, then a recap.',
+ d:'While a war is on, one post updates every minute with our war hits against theirs and the top hitters on both sides. When the game says the war is over, it becomes a recap: won or lost, how long it took and the MVP.',
+ ex:{e:{c:ORANGE, t:'⚔️ Attacking Maquina Vieja against Rival Cartel', d:"🟢 We're ahead · **42–11**\nStarted 3 hours ago\nLast war hit 1 minute ago",
+   fl:[['🟢 Titan','**42** war hits · 30 🏥 hospitalised · 4 lost\n1,240 rep gained'],['🔴 Rival Cartel','**11** war hits · 8 🏥 hospitalised · 9 lost'],['🏅 Our top hitters','🥇 DAN · **12** hits (9 🏥) · 380 rep\n🥈 PLAYER_TWO · **9** hits (7 🏥)\n🥉 PLAYER_THREE · **6** hits',1]], f:'Live from the cartel\'s attack log · updated every minute'}},
+ tip:'The recap replaces the scoreboard when the war ends, so the channel keeps one post per war.'},
+{id:'mostwanted', n:'/mostwanted', cat:'War', who:E, where:'any channel', priv:1, s:'Who has hospitalised or mugged Titan members the most.',
+ d:'Ranks outside players by how many times they hospitalised or mugged a Titan member. Leaves and attacks they lost don\'t count.',
+ o:[['days','How many days back, 1 to 30 (default 7)'],['count','How many players, 1 to 25 (default 10)'],['public','Post it for everyone (default: only you see it)']],
+ ex:{e:{c:RED, t:'🎯 Most Wanted: the last 7 days', d:'**1.** **RIVAL_ONE** (Rival Cartel) · 🏥 **6** · 💰 **2** (£4.5M) · 5 members hit · last 2 hours ago\n**2.** **RIVAL_TWO** (Steel Legion) · 🏥 **4** · 💰 **0** · 3 members hit · last yesterday\n**3.** **LONE_WOLF** (no cartel) · 🏥 **1** · 💰 **3** (£800K) · 2 members hit', f:'14 hits by 6 players on 9 members · from the cartel\'s attack log, read every hour'}}},
+{id:'cartelheatmap', n:'/cartelheatmap', cat:'War', who:T, where:'any channel', priv:1, s:'When a whole cartel is online, and their quietest hours.',
+ d:'One heatmap for a whole cartel: each square is an hour, brighter means more of their members were on. Underneath, their quietest and busiest 3-hour stretches, so you know when to hit them.',
+ o:[['cartel','The cartel (names are suggested as you type)'],['days','How many days, 7 to 30 (default 14)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:"🗓️ Rival Cartel: when they're on", d:'Based on **31** of their **38** members (the ones on lately).\n🌙 **Quietest:** 04:00–07:00 UTC (about 1.2 on)\n🔥 **Busiest:** 19:00–22:00 UTC (about 14.5 on)\n🟢 On in the last hour: **9**'}, pic:'heat'}},
+{id:'revivesenabled', n:'/revivesenabled', cat:'War', who:E, where:'any channel', priv:1, s:'Which Titan members have revives switched on.',
+ d:'Live from the game: every Titan member with revives ON (or OFF), A to Z. 🏥 marks anyone in hospital right now.',
+ o:[['show','On (default) or Off'],['public','Post it for everyone']],
+ ex:{e:{c:GREEN, t:'🚑 Revives on: 41 of 74 Titan members', d:'DAN · PLAYER_TWO 🏥 · PLAYER_THREE · PLAYER_FOUR · …', f:'🏥 = in hospital now · 33 have revives off (show: off lists them) · live from the game'}}},
+// ---------------- Players ----------------
+{id:'lookup', n:'/lookup', cat:'Players', who:E, where:'any channel', priv:1, s:'Everything the bot knows about a player.',
+ d:'A fresh look from the game: status, cartel, level, last active, record, account age, bounty, revives, when they are usually on, past names and cartels, and any Titan flag at the top. Buttons show their heatmap and full history.',
+ o:[['player','Their ID, profile link or name (names are suggested as you type)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'🔎 PLAYER_TWO', d:'ID 52671 · Level 61 · Normal', fl:[['Status','🟢 Active'],['Cartel','Titan'],['Last active','3 minutes ago'],['Record','812 attacks won · 40 defends lost'],['Account age','1,204 days'],['Usually on','18:00-21:00 UTC'],['Past names','OLD_NAME → PLAYER_TWO (2 months ago)',1]]}, b:['🗓️ Heatmap','📜 Full history']},
+ tip:'Flagged players show their flag in a red or green box at the very top.'},
+{id:'flag', n:'/flag', cat:'Players', who:T, where:'any channel', priv:1, s:'Mark a player Trusted, Mugger or Blacklisted, or add a note.',
+ d:'Sets a flag and/or a comment that shows at the top of their /lookup for everyone. Every change is kept. /flag with just a player shows their flag and who changed it.',
+ o:[['player','Their ID, profile link or name'],['flag','✅ Trusted / Safe, 🚨 Mugger, ⛔ Blacklisted, remove the comment, or remove everything'],['comment','A note, up to 300 characters']],
+ ex:{e:{c:'#e74c3c', t:'🚩 RIVAL_ONE', d:"Saved. This is the top of **RIVAL_ONE**'s /lookup now:\n\n⛔ BLACKLISTED · by DAN\nScammed the cartel on a trade"}}},
+{id:'history', n:'/history', cat:'Players', who:E, where:'any channel', priv:1, s:'A player\'s past usernames and cartels.',
+ d:'Every name change and cartel move the bot has seen for that player, newest first.',
+ o:[['player_id','Their player ID'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'📜 PLAYER_TWO', fl:[['Names','PLAYER_TWO (now)\nOLD_NAME (until 2 months ago)'],['Cartels','Titan (since 5 months ago)\nSteel Legion (before)']], f:'From the bot\'s own checks of every player'}}},
+{id:'heatmap', n:'/heatmap', cat:'Players', who:E, where:'any channel', priv:1, s:'When a player is active, one square per hour.',
+ d:'A picture of the last 14 days: each square is an hour, brighter green means more active. The bot watches anyone who has played this week automatically, and anyone you ask about from then on.',
+ o:[['player','Their ID, profile link or name (names are suggested as you type)'],['days','7 to 30 (default 14)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:"🗓️ PLAYER_TWO's activity", d:'Last active 3 minutes ago\nMost active: **18:00-21:00 UTC**'}, pic:'heat'}},
+{id:'compare', n:'/compare', cat:'Players', who:E, where:'any channel', priv:1, s:'Two players side by side, and how often they\'re on together.',
+ d:'A fresh look at both players: level, cartel, reputation, record, account age, last active and usual hours, plus how often they are online at the same time.',
+ o:[['player1','ID, profile link or name'],['player2','ID, profile link or name'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'⚖️ PLAYER_TWO vs RIVAL_ONE', fl:[['PLAYER_TWO','ID 52671 · Level **61**\n🏴 Titan\n⭐ 1,240,000 rep\n🎂 Account 1,204 days old\n🗓️ Usually on 18:00-21:00 UTC'],['RIVAL_ONE','ID 48213 · Level **54**\n🏴 Rival Cartel\n⭐ 980,000 rep\n🎂 Account 860 days old\n🗓️ Usually on 20:00-23:00 UTC'],['🤝 Together','On at the same time in **64** of the **210** hours either was on (30%) over the last 14 days.',1]]}}},
+{id:'watch', n:'/watch', cat:'Players', who:E, where:'any channel, then DMs', s:'A DM when someone comes online or changes name or cartel.',
+ d:'Keep an eye on up to 10 players. You get a DM when they come online after being away, change their name, or join or leave a cartel. Run it again on the same player to stop. /watching lists who you watch.',
+ o:[['player','ID, profile link or name']],
+ ex:{priv:1, dm:1, e:{c:GREEN, t:'👀 RIVAL_ONE', d:'🟢 **RIVAL_ONE** is online (active 2 minutes ago)\n🏴 **RIVAL_ONE** moved from **Rival Cartel** to **Steel Legion**', f:"You're watching them · /watch RIVAL_ONE again to stop"}}},
+{id:'watching', n:'/watching', cat:'Players', who:E, where:'any channel', priv:1, s:'The players you get /watch DMs about.',
+ d:'Lists everyone you are watching, with their cartel and when they were last on.',
+ ex:{e:{c:GREEN, t:"👀 You're watching 2 of 10", d:'**RIVAL_ONE** · Steel Legion · on 2 minutes ago\n**LONE_WOLF** · on yesterday', f:'/watch someone again to stop'}}},
+{id:'namechanges', n:'/namechanges', cat:'Players', who:E, where:'any channel', priv:1, s:'The latest name changes the bot has spotted.',
+ d:'Old name → new name, with profile links. 10 unless you set a count.',
+ o:[['count','1 to 100 (default 10)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'📝 Latest name changes (3)', d:'**OLD_NAME** → **PLAYER_TWO** · 2 hours ago\n**SNEAKY** → **SNEAKIER** · yesterday\n**ABC** → **ABC_123** · 2 days ago'}}},
+{id:'cartelchanges', n:'/cartelchanges', cat:'Players', who:E, where:'any channel', priv:1, s:'The latest players to join, leave or switch cartel.',
+ d:'Who moved where, newest first. 10 unless you set a count.',
+ o:[['count','1 to 100 (default 10)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'🔀 Latest cartel changes (3)', d:'**RIVAL_ONE**: Rival Cartel → Steel Legion · 1 hour ago\n**NEW_GUY** joined **Titan** · 5 hours ago\n**LONE_WOLF** left **Rival Cartel** · yesterday'}}},
+{id:'lookupcartel', n:'/lookupcartel', cat:'Players', who:E, where:'any channel', priv:1, s:'Who in a cartel is active, and who isn\'t.',
+ d:'How many of a cartel\'s members have been on in the past 24 hours, this week, or not for over a week, with who.',
+ o:[['cartel','The cartel\'s name (suggested as you type)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'🏴 Rival Cartel', fl:[['🟢 Past 24 hours (21)','RIVAL_ONE, RIVAL_TWO, …'],['🟡 This week (9)','…'],['⚫ Over a week (8)','…']]}}},
+{id:'recruits', n:'/recruits', cat:'Players', who:E, where:'any channel', priv:1, s:'Players with no cartel who\'ve been on lately.',
+ d:'Highest level first, with profile links ready to message. Flags and ex-Titan members are marked.',
+ o:[['active','Today or this week (default)'],['min_level','Only this level or higher'],['count','1 to 100 (default 25)'],['public','Post it for everyone']],
+ ex:{e:{c:GREEN, t:'🎯 Recruits: no cartel, on this week (25)', d:'Highest level first. Names link to their profile.\n\n**1.** **FREE_AGENT** · Lv **72** · on 1 hour ago\n**2.** 🔙 **OLD_FRIEND** · Lv **65** · on today · 🔙 ex-Titan\n**3.** **NEWISH** · Lv **48** · on yesterday'}}},
+{id:'historystatus', n:'/historystatus', cat:'Players', who:E, where:'any channel', priv:1, s:'How far the player history check has got.',
+ d:'How many players the bot has checked, how many it watches, and its pace.',
+ ex:{e:{c:BLUE, t:'📊 Player history: status', d:'**98,400** players checked · newest account ID 99,120\n**802** active players watched every 10 minutes or hourly'}}},
+// ---------------- Items ----------------
+{id:'incirc', n:'/incirc', cat:'Items', who:E, where:'any channel', priv:1, s:'Live count of an item in circulation.',
+ d:'Straight from the game, compared with today\'s 00:00 daily count.',
+ o:[['item','The item (suggested as you type)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'📦 Bricks', d:'**468,346** in circulation right now\nDaily count (12/12/2026, 00:00 UTC): 465,170 (+3,176 since)', f:'Live from the game'}}},
+{id:'itemgraph', n:'/itemgraph', cat:'Items', who:E, where:'any channel', priv:1, s:'Chart one item\'s circulation over time.',
+ d:'A line chart of an item\'s daily counts since the bot started saving them.',
+ o:[['item','The item (suggested as you type)'],['public','Post it for everyone']],
+ ex:{pic:'line', pt:'Bricks: items in circulation'}},
+{id:'trackitems', n:'/trackitems', cat:'Items', who:E, where:'any channel', priv:1, s:'Compare items in circulation between two days.',
+ d:'Every item\'s count on both days, rises in green and falls in red.',
+ o:[['start','First day, e.g. 02/10/2026'],['end','Second day, e.g. 11/10/2026'],['public','Post it for everyone']],
+ ex:{code:'+ ▲ Bandage: 1,777,419 → 1,780,629 (+3,210)\n- ▼ Cocaine: 372,736 → 372,722 (-14)\n  - Dog Food: 318,806 (no change)'}},
+{id:'items-daily', n:'Daily item list', cat:'Items', who:A, where:'#in-circ', s:'Every item in circulation, posted at 00:00 UTC.',
+ d:'A new list every day at 00:00 UTC. On Mondays it also posts the week\'s 5 biggest risers and fallers, and any item that appears in the game for the first time is announced.',
+ ex:{e:{c:BLUE, t:'🆕 New item in game: Candy Stall Mask', d:'A festive mask for the holiday season.', fl:[['Type','Mask'],['In circulation','156']]}}},
+// ---------------- Cartel reputation ----------------
+{id:'cartelreptrack', n:'/cartelreptrack', cat:'Cartel reputation', who:E, where:'any channel', priv:1, s:'A cartel\'s reputation between two days.',
+ d:'The reputation on both days and the difference. Leave out the cartel to rank every cartel by what it gained. The log starts 08/12/2026 and is taken just after 00:00 UTC each day.',
+ o:[['start','First day, e.g. 01/12/2026'],['end','Second day'],['cartel','The cartel (leave out for every cartel)'],['public','Post it for everyone']],
+ ex:{e:{c:GREEN, t:'📈 Titan: reputation', d:'**01/01/2027**: 12,000,000 reputation\n**25/01/2027**: 14,400,000 reputation\n**Difference: +2,400,000** (+20.0%) over 24 days, about +100,000 a day\n🏅 #2 of 403 cartels for reputation gained'}}},
+{id:'carteldetailrep', n:'/carteldetailrep', cat:'Cartel reputation', who:E, where:'any channel', priv:1, s:'What a cartel gained on each day.',
+ d:'One line per day: its reputation at the start of the day and what it gained that day, with the total, average, best and worst days.',
+ o:[['start','First day'],['end','Last day'],['cartel','The cartel'],['public','Post it for everyone']],
+ ex:{e:{c:GREEN, t:'📊 Titan: reputation each day', d:'**Total: +700,000** over 6 days · average +116,667 a day\nBest day: 04/12/2026 (+200,000) · Worst day: 01/12/2026 (+100,000)\n\n**Tue 01/12/2026** · 12,000,000 · **+100,000**\n**Wed 02/12/2026** · 12,100,000 · **+100,000**\n**Fri 04/12/2026** · 12,300,000 · **+200,000**'}}},
+{id:'cartelrepgraph', n:'/cartelrepgraph', cat:'Cartel reputation', who:E, where:'any channel', priv:1, s:'Chart a cartel\'s reputation over time.',
+ d:'A line chart like /itemgraph. Add start and end to zoom in.',
+ o:[['cartel','The cartel'],['start','From this day (optional)'],['end','To this day (optional)'],['public','Post it for everyone']],
+ ex:{pic:'line', pt:'Titan: reputation'}},
+{id:'carteldailyleaderboard', n:'/carteldailyleaderboard', cat:'Cartel reputation', who:E, where:'any channel', priv:1, s:'The top 15 cartels for reputation earned in a day.',
+ d:'Yesterday unless you give a date. Titan is shown in bold, or underneath with its place if it isn\'t in the top 15.',
+ o:[['day','The day, e.g. 07/12/2026 (default: yesterday)'],['public','Post it for everyone']],
+ ex:{e:{c:GREEN, t:'🏆 Most reputation earned on Mon 07/12/2026', d:'🥇 Rival Cartel · **+250,000** rep\n🥈 **Titan** · **+100,000** rep\n🥉 Steel Legion · **+86,400** rep\n**4.** Crime Scene · **+41,200** rep', f:'Top 15 of 403 cartels · from the start of the day to the start of the next (00:00 UTC)'}}},
+// ---------------- Tokens & shop ----------------
+{id:'token-shop', n:'Token shop panel', cat:'Tokens & shop', who:E, where:'#token-shop', s:'Buy items or open a Mystery Box with your tokens.',
+ d:'🛒 Buy an Item: pick a prize, check the price, confirm, and someone will be in touch to give it to you. 🎁 Open Mystery Box: 5 tokens wins one prize from its rarity. 🪙 My Tokens: your balance. Earn tokens by finishing 1st on a daily leaderboard.',
+ ex:{e:{c:GREEN, t:'🛒 Token Shop', d:'Spend your 🪙 tokens on prizes! Press **🛒 Buy an Item** to pick one.\n\n❄️ **Cocaine ×1** · **1** 🪙 token\n🥃 **Raicilla ×1** · **5** 🪙 tokens\n💎 **Points ×100** · **30** 🪙 tokens\n📦 **Supporter Pack ×1** · **69** 🪙 tokens'}, b:['g:🛒 Buy an Item','p:🎁 Open Mystery Box','🪙 My Tokens']},
+ tip:'The shop or the box can be closed for a while; the panel then says it\'s closed temporarily and the button is greyed out.'},
+{id:'mystery-box', n:'Mystery Box', cat:'Tokens & shop', who:E, where:'#token-shop', s:'5 tokens for a random prize.',
+ d:'Each rarity has its own prize pool, shown on the panel. Your box lands on a rarity, then picks one prize from that pool. The last 3 boxes opened stay in the shop.',
+ ex:{e:{c:GOLD, t:'🎉 Mystery Box Opening! 🎉', d:'Step right up, @PLAYER_TWO! See what fortune awaits you!\n\n✨ **Result:**\nCongratulations! You won an **Uncommon** prize! 🟦\n🎁 **Prize:** ❄️ 5 Cocaine\nSomeone will be in touch to give you your prize.'}}},
+{id:'tokencheck', n:'/tokencheck', cat:'Tokens & shop', who:E, where:'any channel', priv:1, s:'Your token balance.',
+ d:'Only you see the reply. The 🪙 My Tokens button on the shop panel does the same.',
+ ex:{priv:1, msg:'🪙 You have **7 tokens**. Spend them in #token-shop!'}},
+{id:'token', n:'/token', cat:'Tokens & shop', who:T, where:'any channel', s:'Give someone tokens, or take them away.',
+ d:'A negative amount takes tokens away.',
+ o:[['user','The Discord member'],['amount','-100 to 100 (default 1)']],
+ ex:{msg:'🪙 @DAN gave @PLAYER_TWO **2 tokens** 🪙 - they now have **9**.'}},
+{id:'tokenall', n:'/tokenall', cat:'Tokens & shop', who:T, where:'any channel', s:'Give everyone in Titan tokens.',
+ d:'Everyone on Titan\'s member list, or everyone with a Discord role. It asks first. Anyone not matched to Discord yet has theirs held until they\'re linked.',
+ o:[['amount','1 to 100 each (default 1)'],['role','Give to everyone with this role instead']],
+ ex:{msg:'🪙 @DAN gave **2 tokens** 🪙 to everyone in Titan! (73 members)\n-# Held for NEW_GUY, OTHER_GUY until they\'re matched to Discord (admins: /link).'}},
+{id:'link', n:'/link', cat:'Tokens & shop', who:T, where:'any channel', priv:1, s:'Match an in-game name to a Discord member.',
+ d:'So their tokens and orders find them. Tokens normally go to the Discord member whose name matches the in-game winner; /link fixes it when the names differ.',
+ o:[['user','The Discord member'],['ingame_name','Their in-game name or ID']],
+ ex:{msg:'🔗 Linked **PLAYER_TWO** → @PlayerTwoDiscord. Moved **1 held token** to them.'}},
+{id:'shop', n:'/shop', cat:'Tokens & shop', who:T, where:'any channel', priv:1, s:'Change the shop: add, edit, remove, box price, prizes.',
+ d:'/shop add puts an item in the shop (an emoji is picked if you leave it out). /shop edit changes one. /shop remove takes one out. /shop boxprice sets what a Mystery Box costs. /shop prizes opens a form with every rarity\'s prizes, one per line.',
+ o:[['add','name, price, quantity, emoji'],['edit','item, then a new name, price, quantity (0 = none) or emoji'],['remove','item'],['boxprice','tokens'],['prizes','opens a form']],
+ ex:{priv:1, msg:'🛒 Added 🩹 **Bandage ×10** for **2** 🪙 tokens.'}},
+{id:'closestore', n:'/closestore · /openstore', cat:'Tokens & shop', who:T, where:'any channel', priv:1, s:'Close or open the Token Shop for a while.',
+ d:'Closing changes the panel to say the shop is closed temporarily and greys out Buy an Item. /openstore puts it back.',
+ ex:{priv:1, msg:"🔒 The Token Shop is closed: the panel says it's closed temporarily and its button is greyed out."}},
+{id:'closemystery', n:'/closemystery · /openmystery', cat:'Tokens & shop', who:T, where:'any channel', priv:1, s:'Close or open the Mystery Box for a while.',
+ d:'The same as above, for the Mystery Box half of the panel.',
+ ex:{priv:1, msg:'🔓 The Mystery Box is open again, and the panel is back to normal.'}},
+{id:'payouts', n:'Prize payouts', cat:'Tokens & shop', who:A, where:'#prize-shop-payouts', s:'Every purchase and box win, for staff to pay.',
+ d:'Each order pings Titan with the item, who it\'s for and their in-game profile. 🙋 claims it so nobody doubles up, ✅ Paid DMs the player and moves the card to member-logging, 💸 Refund gives the tokens back (Titan only, never on your own order).',
+ ex:{msg:'@Titan 🎁 **Mystery Box win:** @PLAYER_TWO won **❄️ 5 Cocaine** (Uncommon). Someone needs to pay it out!', e:{c:GOLD, t:'🎁 Order #12: ❄️ 5 Cocaine', d:'**Winner:** @PLAYER_TWO\n**In-game:** PLAYER_TWO · ID 52671\n**From:** a 🎁 Mystery Box (**Uncommon**), which cost **5** 🪙 tokens\n\n⏳ Waiting to be paid'}, b:["p:🙋 I'm dealing with it",'g:✅ Paid','r:💸 Refund','👤 View Profile']}},
+// ---------------- Leaderboards ----------------
+{id:'leaderboards', n:'Daily leaderboards', cat:'Leaderboards', who:A, where:'#cartel-leaderboards', s:'Six posts, updated every hour.',
+ d:'Yesterday\'s Winners, Reputation Earnt, Revives Done, Most Attacks, Total Medals and Token Count. The daily boards reset at 00:00 UTC; 1st place on each wins 1 🪙 token (ties all win) and every top-3 finish is a 🏅 medal.',
+ ex:{e:{c:GOLD, t:'💰 Reputation Earnt — Sat 12 Dec', d:'🥇 PLAYER_TWO — 1,284 rep\n🥈 DAN — 966 rep\n🥉 PLAYER_THREE — 640 rep\n#4 PLAYER_FOUR — 410 rep\n#5 PLAYER_FIVE — 222 rep'}},
+ tip:'Reputation Earnt is the rep you put into the cartel: 25% of your attack rep plus the rep to cartel from revives.'},
+{id:'milestones', n:'Milestones', cat:'Leaderboards', who:A, where:'#achievements', s:'Shoutouts for levels, days in Titan and account age.',
+ d:'Every 25 levels, every 500 days in Titan, and accounts turning 365, 1,000, 2,000 and more days old.',
+ ex:{e:{c:GOLD, t:'🎉 Milestones', d:'🆙 **PLAYER_TWO** reached **level 75**!\n🏴 **PLAYER_THREE** has been in Titan for **500 days**!\n🎂 **PLAYER_FOUR**\'s account is **1,000 days old**'}}},
+// ---------------- Requests & revives ----------------
+{id:'revives', n:'Revive requests', cat:'Requests & revives', who:E, where:'#request-revive', s:'Ask for a revive with one button.',
+ d:'Press Request a Revive and enter your player ID (numbers only, e.g. 542 from cartelempire.online/User/542). The bot checks you\'re in hospital and pings @Reviver. Revivers press 🙋 I\'m on it so nobody doubles up. Your request disappears by itself once you\'re out.',
+ ex:{msg:'@Reviver', e:{c:RED, t:'🚑 PLAYER_TWO needs a revive', d:'In hospital for 2 hours 14 minutes\nLvl 61 · Titan'}, b:["p:🙋 I'm on it",'👤 View Profile']},
+ tip:'Make sure your revives are switched on in the game before you ask.'},
+{id:'requests', n:'Cartel requests', cat:'Requests & revives', who:E, where:'#cartel-request', s:'Vault withdrawals and weapon/armour loans.',
+ d:'💰 Request a Withdrawal: your player ID and an amount (25,000,000, 25M or 2.5B); the bankers are pinged. 🔫 Weapon/Armour Request: pick the gear (the usual loadout is ticked for you), then your player ID. Staff handle the cards in council-lounge with I\'m dealing with it and Done.',
+ ex:{e:{c:GOLD, t:'💰 PLAYER_TWO has requested a withdrawal', d:'Amount: **£25,000,000 (25M)**\nLvl 61 · Titan\nRequested by @PLAYER_TWO'}, b:["p:🙋 I'm dealing with it",'g:✅ Done','📋 Copy Amount']}},
+{id:'chat-relay', n:'In-game chat relay', cat:'Requests & revives', who:A, where:'#in-game-cartel-chat · global · trade', s:'Cartel, global and trade chat copied into Discord.',
+ d:'Updated about once a minute, from when the bot starts. It only goes one way: you can\'t reply into the game from Discord.',
+ ex:{msg:'**PLAYER_TWO**: anyone selling bricks?\n**DAN**: check the trade channel'}},
+// ---------------- Secret Santa ----------------
+{id:'secret-santa', n:'Secret Santa panel', cat:'Secret Santa', who:E, where:'#secret-santa', s:'Join the gift swap, change your wish list, or leave.',
+ d:'Press Enter Secret Santa and fill in your player ID and wish list (press it again to change it). Leave takes you out before the draw. After the draw you get a DM with who you\'re buying for, and Who do I have? shows it again. Guests can join this one.',
+ ex:{e:{c:RED, t:'🎄 Titan Secret Santa 2026 🎅', d:'**📜 Ground rules**\n**1.** Taking part is completely optional.\n**3.** The minimum gift value is **£10,000,000**, so everyone has the chance to take part.\n**5.** Send your gift by **25 December**.', fl:[['🎁 Taking part','**25** people'],['⏰ Entries','Closed']]}, b:['g:🎅 Enter Secret Santa','🚪 Leave']}},
+{id:'secsan', n:'/secsan', cat:'Secret Santa', who:T, where:'any channel', priv:1, s:'Run the Secret Santa.',
+ d:'new posts a new event, open and close control entries, draw shuffles everyone into one loop and DMs each person their match, matching DMs DAN who has who, list shows who\'s in, remove takes someone out (their Santa gets their person), resend repeats someone\'s DM.',
+ o:[['new · open','deadline (optional), e.g. 01/12/2026'],['close · draw · matching · list',''],['remove · resend','member']],
+ ex:{priv:1, msg:"🎅 Names drawn for **25** people, and everyone's been DMed who they've got."}},
+// ---------------- Alerts & logs ----------------
+{id:'council', n:'Council alerts', cat:'Alerts & logs', who:A, where:'#council-lounge', s:'When a member leaves Titan, and where they went.',
+ d:'Noticed within minutes for active players. Each card has the Heatmap and Full history buttons.',
+ ex:{e:{c:ORANGE, t:'🚪 PLAYER_SIX left Titan', d:'Now in **Rival Cartel** (ID 103)\nID 61234 · Level 44 · Last active 5 minutes ago'}, b:['🗓️ Heatmap','📜 Full history']}},
+{id:'applications', n:'Application alerts', cat:'Alerts & logs', who:A, where:'#council-lounge', s:'A full profile for everyone who applies to Titan.',
+ d:'The applicant\'s message, whether they used to be in Titan, whether they\'ve hit Titan members lately, and their full /lookup card. The card updates to Joined Titan or closed when it\'s dealt with.',
+ ex:{msg:'📨 **New application to Titan:** FREE_AGENT', e:{c:GOLD, t:'📨 FREE_AGENT has applied to join Titan', d:"Applied 3 minutes ago\n\n**Their message**\n> Active daily, looking for a war cartel"}}},
+{id:'recruitment', n:'Recruitment alerts', cat:'Alerts & logs', who:A, where:'#recruitment', s:'Comebacks and ex-members joining rivals.',
+ d:'A player coming back after 30+ days away (no cartel means a possible recruit), or an ex-member joining another cartel. Only level 10+ accounts at least a year old.',
+ ex:{e:{c:GREEN, t:'👋 OLD_FRIEND is back after 94 days', d:'🎯 **No cartel**: a possible recruit\n🔙 Used to be in Titan\nBack on 2 hours ago\nID 30411 · Level 58 · Account 1,320 days old'}, b:['🗓️ Heatmap','📜 Full history']}},
+{id:'member-logging', n:'Member logging', cat:'Alerts & logs', who:A, where:'#member-logging', s:'Every command used, paid orders and blocks.',
+ d:'Because most replies are private, every command anyone uses is posted here (a few lines at a time, no pings), along with paid and refunded orders, blocks and setting changes.',
+ ex:{msg:'📝 **Bot usage**\n`/lookup` player:RIVAL_ONE · @PLAYER_TWO · #general · 21:40:12\n⛔ refused · `/flag` player:542 · @guestfriend · #general · 21:40:15'}},
+// ---------------- Admin ----------------
+{id:'botusage', n:'/botusage', cat:'Admin', who:E, where:'any channel', priv:1, s:'Who\'s been using the bot and how much.',
+ d:'Plain /botusage is for everyone: commands used over the last 30 days, the most used commands, and who uses the bot most. Adding a member shows their latest commands, and that part is Titan only.',
+ o:[['days','Overall: how many days back (default 30)'],['member','Their latest commands instead (Titan only)'],['count','How many of their latest, up to 200 (default 25)'],['public','Post it for everyone']],
+ ex:{e:{c:BLUE, t:'📊 Bot usage: the last 30 days', d:'**1,284** commands by **46** people · ⛔ 12 refused\n**Most used:** `/lookup` 402 · `/heatmap` 211 · `/incirc` 96\n\n**1.** @PLAYER_TWO · **188** · mostly `/lookup` ×120'}}},
+{id:'block', n:'/block · /unblock · /blocklist', cat:'Admin', who:T, where:'any channel', priv:1, s:'Stop a member, or everyone with a role, using the bot.',
+ d:'A blocked member can\'t use commands, buttons or forms, and gets none of the bot\'s DMs. /unblock undoes it, /blocklist shows who\'s blocked, by whom and why. Titan can never be blocked.',
+ o:[['who','The member or role'],['reason','Why (optional)']],
+ ex:{priv:1, msg:"⛔ Blocked @SpamAccount: they can't use the bot's commands, buttons or forms, and get none of its DMs.\nUndo it with /unblock."}},
+{id:'botstatus', n:'/botstatus', cat:'Admin', who:T, where:'any channel', priv:1, s:'How the bot is doing.',
+ d:'Background jobs, API keys, the player history, the last backup, the last API check, the cartel reputation log and any open problems.',
+ ex:{e:{c:GREEN, t:'🤖 Bot status', d:'🟢 Up since 2 hours ago · Discord 42 ms\n⚙️ **24** background jobs running · ✅ 2 one-off startup jobs done', fl:[['💾 Last backup','6 hours ago · 11.6 MB · keeping 14 days'],['🔎 API check','5 hours ago · OK (7 parts checked)'],['🚨 Open problems','None',1]]}}},
+{id:'config', n:'/config', cat:'Admin', who:T, where:'any channel', priv:1, s:'See or change the bot\'s channels and limits.',
+ d:'With no setting it lists them all. Changes apply straight away, stay after a restart and are noted in member-logging. Reset puts one back to the built-in value.',
+ o:[['setting','What to change'],['channel','The new channel (for a channel setting)'],['number','The new number (for a number setting)'],['reset','Back to the built-in value']],
+ ex:{priv:1, msg:'⚙️ **#recruitment: lowest level shown**: 10 → **15**\n-# It applies straight away and stays after a restart.'}},
+{id:'api', n:'/api', cat:'Admin', who:T, where:'any channel, then DMs', s:'See, add, rename or remove the bot\'s API keys.',
+ d:'Everything happens in a private DM panel, so keys are never shown in a channel.',
+ ex:{priv:1, msg:'📬 Sent you the API key panel by DM.'}},
+{id:'botalerts', n:'/botalerts', cat:'Admin', who:T, where:'any channel', priv:1, s:'DMs to Titan when something\'s wrong with the bot.',
+ d:'Turn the alert DMs on or off, or send yourself a test. Every alert DM has a 🔕 button to turn them off. The bot also checks the game\'s API for changes and backs itself up every day.',
+ o:[['setting','On, off, or test']],
+ ex:{dm:1, e:{c:RED, t:'🚨 The game\'s API has changed', d:'The daily check found the game sending something different from before:\n• **items**: `inCirculation` was number, now **number as text**'}, b:['🔕 Turn these off']}},
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).split('\n').map(l => {
+  let small = l.startsWith('-# ');
+  l = (small ? l.slice(3) : l).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/(^|\s)(@[A-Za-z][\w]*)/g, '$1<span class="mention">$2</span>').replace(/(^|\s)(#[a-z][\w-]*)/g, '$1<span class="mention">$2</span>');
+  return small ? `<span class="small">${l}</span>` : l;
+}).join('\n');
+const role = w => `<i class="role ${ROLE[w][1]}">${ROLE[w][0]}</i>`;
+
+function heat(){
+  let s = '<svg viewBox="0 0 520 210" role="img" aria-label="Example heatmap"><text x="14" y="24" fill="#f0efec" font-size="15" font-weight="700" font-family="Inter">Activity · last 7 days (UTC)</text>';
+  const g = ['#383835','#1d6b33','#25913f','#31b84f','#56e06d'], days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  for (let d = 0; d < 7; d++){
+    s += `<text x="14" y="${54 + d*22}" fill="#c3c2b7" font-size="11" font-family="Inter">${days[d]}</text>`;
+    for (let h = 0; h < 24; h++){
+      const v = (h >= 17 && h <= 22) ? 2 + ((d + h) % 3) : (h >= 7 && h <= 9) ? (d + h) % 2 : ((d * 7 + h * 3) % 11 === 0 ? 1 : 0);
+      s += `<rect x="${48 + h*19}" y="${42 + d*22}" width="16" height="18" rx="3" fill="${g[Math.min(v,4)]}"/>`;
+    }
+  }
+  return s + '</svg>';
+}
+function line(title){
+  const pts = [], n = 24;
+  let v = 30;
+  for (let i = 0; i < n; i++){ v += 2 + Math.sin(i / 2.3) * 3 + (i % 5 === 0 ? 4 : 0); pts.push(v); }
+  const lo = Math.min(...pts), hi = Math.max(...pts), x = i => 50 + i * (440 / (n - 1)), y = p => 190 - (p - lo) / (hi - lo) * 120;
+  let s = `<svg viewBox="0 0 520 220" role="img" aria-label="Example line chart"><text x="16" y="28" fill="#f0efec" font-size="16" font-weight="700" font-family="Inter">${esc(title)}</text>`;
+  for (let k = 0; k <= 3; k++){ const yy = 70 + k * 40; s += `<line x1="50" x2="490" y1="${yy}" y2="${yy}" stroke="#2e2e2c"/>`; }
+  s += `<polyline fill="none" stroke="#4fa3ff" stroke-width="2.5" points="${pts.map((p,i)=>`${x(i).toFixed(1)},${y(p).toFixed(1)}`).join(' ')}"/>`;
+  s += pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p).toFixed(1)}" r="3" fill="#4fa3ff"/>`).join('');
+  return s + '<text x="50" y="212" fill="#9a9a94" font-size="11" font-family="Inter">01/12</text><text x="460" y="212" fill="#9a9a94" font-size="11" font-family="Inter">24/12</text></svg>';
+}
+
+function example(x, priv){
+  if (!x) return '';
+  let h = '<div class="chatbox">';
+  if (priv || x.priv || x.dm) h += `<div class="priv">${x.dm ? '✉️ Sent to you by DM' : '👁️ Only you can see this'}</div>`;
+  h += '<div class="who"><span class="bot">OVERSEER</span><span class="app">APP</span><span class="when">Today at 21:40</span></div>';
+  if (x.msg) h += `<div class="msg">${md(x.msg)}</div>`;
+  if (x.code) h += `<pre style="margin:6px 0;background:var(--embed);padding:10px;border-radius:6px;font-size:13px">${esc(x.code)}</pre>`;
+  if (x.e){
+    const e = x.e;
+    h += `<div class="embed" style="--c:${e.c}">`;
+    if (e.t) h += `<div class="t">${esc(e.t)}</div>`;
+    if (e.d) h += `<div class="d">${md(e.d)}</div>`;
+    if (e.fl) h += '<div class="fields">' + e.fl.map(f => `<div class="${f[2] ? 'full' : ''}"><b>${esc(f[0])}</b>${md(f[1])}</div>`).join('') + '</div>';
+    if (x.pic) h += `<div class="pic">${x.pic === 'heat' ? heat() : line(x.pt || '')}</div>`;
+    if (e.f) h += `<div class="foot">${esc(e.f)}</div>`;
+    h += '</div>';
+  } else if (x.pic) h += `<div class="pic">${x.pic === 'heat' ? heat() : line(x.pt || '')}</div>`;
+  if (x.b) h += '<div class="btns">' + x.b.map(b => { const m = /^([pgr]):(.*)$/.exec(b); return m ? `<span class="${m[1]}">${esc(m[2])}</span>` : `<span>${esc(b)}</span>`; }).join('') + '</div>';
+  return h + '</div>';
+}
+
+let cat = 'All', current = null;
+const det = $('#detail'), grid = $('.grid'), narrow = window.matchMedia('(max-width:860px)');
+function matches(it, q){
+  if (cat !== 'All' && it.cat !== cat) return false;
+  if (!q) return true;
+  const hay = [it.n, it.s, it.d, it.cat, it.where, ROLE[it.who][0], ...(it.o || []).flat()].join(' ').toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const shown = D.filter(it => matches(it, q));
+  $('#count').textContent = `${shown.length} of ${D.length} commands and features` + (cat !== 'All' ? ` in ${cat}` : '');
+  if (det.parentNode !== grid) grid.append(det);
+  if (!shown.length){ $('#list').innerHTML = `<div class="empty">Nothing matches “${esc(q)}”. Try a shorter word, like “token”, “war” or “heat”.</div>`; return; }
+  let h = '', last = '';
+  for (const it of shown){
+    if (it.cat !== last){ h += `<div class="cat">${esc(it.cat)}</div>`; last = it.cat; }
+    h += `<button class="item" data-id="${it.id}" aria-current="${current === it.id}"><b>${esc(it.n)}</b>${role(it.who)}<small>${esc(it.s)}</small></button>`;
+  }
+  $('#list').innerHTML = h;
+  if (!shown.some(it => it.id === current)) show(shown[0].id, false); else place();
+}
+function show(id, scroll){
+  const it = D.find(x => x.id === id);
+  if (!it) return;
+  current = id;
+  for (const b of document.querySelectorAll('.item')) b.setAttribute('aria-current', b.dataset.id === id);
+  let h = `<div class="titlerow"><h2>${esc(it.n)}</h2><button class="copy" id="copy">Copy link</button></div>`;
+  h += `<div class="meta">${role(it.who)}<span class="where">${esc(it.where)}</span><span class="where">${esc(it.cat)}</span>${it.priv ? '<span class="where">only you see the reply</span>' : ''}</div>`;
+  h += `<p>${md(it.d)}</p>`;
+  if (it.o && it.o.length) h += '<h3>Options</h3><div class="scroll"><table><tbody>' + it.o.map(o => `<tr><td><code>${esc(o[0])}</code></td><td>${esc(o[1])}</td></tr>`).join('') + '</tbody></table></div>';
+  if (it.tip) h += `<div class="tip">${esc(it.tip)}</div>`;
+  if (it.ex) h += '<h3>Example</h3>' + example(it.ex, it.priv) + '<div class="note">Made-up example</div>';
+  det.innerHTML = h;
+  place();
+  $('#copy').onclick = () => {
+    const url = location.href.split('#')[0] + '#' + id;
+    navigator.clipboard?.writeText(url).then(() => { $('#copy').textContent = 'Copied'; }, () => { $('#copy').textContent = 'Copy failed'; });
+  };
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  if (scroll && narrow.matches) document.querySelector(`.item[data-id="${id}"]`)?.scrollIntoView({block: 'start'});
+}
+// on a phone the details open right under the command you tapped
+function place(){
+  const b = narrow.matches && document.querySelector(`.item[data-id="${current}"]`);
+  if (b) b.after(det); else if (det.parentNode !== grid) grid.append(det);
+}
+narrow.addEventListener('change', place);
+
+$('#chips').innerHTML = ['All', ...CATS].map(c => `<button class="chip" data-c="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}</button>`).join('');
+$('#chips').addEventListener('click', ev => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  cat = b.dataset.c;
+  for (const c of document.querySelectorAll('.chip')) c.setAttribute('aria-pressed', c === b);
+  render();
+});
+$('#list').addEventListener('click', ev => { const b = ev.target.closest('.item'); if (b) show(b.dataset.id, true); });
+$('#q').addEventListener('input', render);
+document.addEventListener('keydown', ev => {
+  if (ev.key === '/' && document.activeElement !== $('#q')){ ev.preventDefault(); $('#q').focus(); }
+});
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id && id !== current) show(id, false); render(); });
+
+const rows = CATS.map(c => {
+  const items = D.filter(it => it.cat === c && it.who !== A);
+  const cell = w => items.filter(it => it.who === w).map(it => esc(it.n)).join(', ') || '—';
+  return `<tr><td><b>${esc(c)}</b></td><td>${cell(E)}</td><td>${cell(T)}</td><td>${cell(TC)}</td></tr>`;
+}).filter(r => !r.includes('<td>—</td><td>—</td><td>—</td>'));
+$('#matrix').innerHTML = rows.join('');
+
+const start = location.hash.slice(1);
+current = D.some(it => it.id === start) ? start : 'lookup';
+render();
+show(current, false);
+}
+</script>
+</body>
+</html>
