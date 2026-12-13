@@ -329,9 +329,9 @@ const D = [
  ex:{msg:'@Titan 🎁 **Mystery Box win:** @PLAYER_TWO won **❄️ 5 Cocaine** (Uncommon). Someone needs to pay it out!', e:{c:GOLD, t:'🎁 Order #12: ❄️ 5 Cocaine', d:'**Winner:** @PLAYER_TWO\n**In-game:** PLAYER_TWO · ID 52671\n**From:** a 🎁 Mystery Box (**Uncommon**), which cost **5** 🪙 tokens\n\n⏳ Waiting to be paid'}, b:["p:🙋 I'm dealing with it",'g:✅ Paid','r:💸 Refund','👤 View Profile']}},
 // ---------------- Leaderboards ----------------
 {id:'leaderboards', n:'Daily leaderboards', cat:'Leaderboards', who:A, where:'#cartel-leaderboards', s:'Six posts, updated every hour.',
- d:'Yesterday\'s Winners, Reputation Earnt, Revives Done, Most Attacks, Total Medals and Token Count. The daily boards reset at 00:00 UTC; 1st place on each wins 1 🪙 token (ties all win) and every top-3 finish is a 🏅 medal.',
- ex:{e:{c:GOLD, t:'💰 Reputation Earnt — Sat 12 Dec', d:'🥇 PLAYER_TWO — 1,284 rep\n🥈 DAN — 966 rep\n🥉 PLAYER_THREE — 640 rep\n#4 PLAYER_FOUR — 410 rep\n#5 PLAYER_FIVE — 222 rep'}},
- tip:'Reputation Earnt is the rep you put into the cartel: 25% of your attack rep plus the rep to cartel from revives.'},
+ d:'Yesterday\'s Winners, Reputation Earnt, Revives Done, Most Attacks, Total Medals and Token Count. The daily boards reset at 00:00 UTC; 1st place on each wins 1 🪙 token (ties all win) and every top-3 finish is a 🏅 medal. At midnight a fresh Yesterday\'s Winners post pings the winners. Don\'t want the ping? Press 🔕 Mute my win pings under it: you\'re still named and still get your token, just without the notification. Press it again to turn pings back on.',
+ ex:{msg:'🎉 Congrats @PLAYER_TWO @DAN @PLAYER_THREE — every 1st place wins 1 🪙 token!', e:{c:GOLD, t:'🏆 Yesterday\'s Leaderboard Winners — Sat 12 Dec', d:'🥇 Reputation Earnt — PLAYER_TWO — 1,284 rep\n🥇 Revives Done — DAN — 27 revives\n🥇 Most Attacks — PLAYER_THREE — 62 attacks'}, b:['🔕 Mute my win pings']},
+ tip:'Reputation Earnt is the rep you put into the cartel: 25% of your attack rep plus the rep to cartel from revives. The 🔕 button works for anyone, so you can mute before you ever win.'},
 {id:'milestones', n:'Milestones', cat:'Leaderboards', who:A, where:'#achievements', s:'Shoutouts for levels, days in Titan and account age.',
  d:'Every 25 levels, every 500 days in Titan, and accounts turning 365, 1,000, 2,000 and more days old.',
  ex:{e:{c:GOLD, t:'🎉 Milestones', d:'🆙 **PLAYER_TWO** reached **level 75**!\n🏴 **PLAYER_THREE** has been in Titan for **500 days**!\n🎂 **PLAYER_FOUR**\'s account is **1,000 days old**'}}},
