@@ -149,7 +149,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);background:v
   <p>Most replies are private: only you see them, unless the command has a <code>public</code> option and you set it to True.</p>
   <div class="rules">
    <div class="rule"><i class="role r-everyone">Everyone</i><h3>Any member with a role</h3><p>Lookups, heatmaps, items, reputation, leaderboards, the token shop, revives, requests and reminders.</p></div>
-   <div class="rule"><i class="role r-titan">Titan</i><h3>Running the cartel</h3><p>Flags, tokens, the shop, the Secret Santa, API keys, bot settings, blocking and audits. Titan can never be blocked.</p></div>
+   <div class="rule"><i class="role r-titan">Titan</i><h3>Running the cartel</h3><p>Flags, tokens, the shop, the Secret Santa, API keys, bot settings, the web dashboard, blocking and audits. Titan can never be blocked.</p></div>
    <div class="rule"><i class="role r-tc">Titan &amp; Colossus</i><h3>War targets and loans</h3><p>Adding and removing tracked targets in the stakeout channel, and the cash loans.</p></div>
    <div class="rule"><i class="role r-auto">Not allowed</i><h3>Guests and no roles</h3><p>Guests, anyone with no roles, and anyone blocked with /block can't use the bot. The Secret Santa panel is the one exception: Guests can join it.</p></div>
   </div>
@@ -399,6 +399,10 @@ const D = [
  d:'With no setting it lists them all. Changes apply straight away, stay after a restart and are noted in member-logging. Reset puts one back to the built-in value.',
  o:[['setting','What to change'],['channel','The new channel (for a channel setting)'],['number','The new number (for a number setting)'],['reset','Back to the built-in value']],
  ex:{priv:1, msg:'⚙️ **#recruitment: lowest level shown**: 10 → **15**\n-# It applies straight away and stays after a restart.'}},
+{id:'dashboard', n:'/dashboard', cat:'Admin', who:T, where:'any channel', priv:1, s:'The web dashboard: manage the bot from a browser.',
+ d:'Shows the dashboard\'s address and whether a login is set. 🔑 Get a setup link gives you a one-time link (15 minutes) to choose the dashboard\'s username and password; it replaces any old login, signs everyone out, and from then on changes made on the dashboard are logged as you. 🚪 Sign everyone out ends every session. The dashboard has pages for settings, tokens, the Token Shop, cash loans, requests, war targets, reminders, blocking, API keys (masked) and security, and every button does what the matching command does.',
+ ex:{priv:1, e:{c:BLUE, t:'🖥️ Web dashboard', d:'**🟢 Running** on port 8470\n**Open it at** (from a device on your Tailscale):\n• http://100.x.y.z:8470\n**Login:** set (username `dan`, by @DAN)\n**Signed in:** 1 session(s)', f:'Only this PC and Tailscale devices can reach it; anyone else gets \'not found\'.'}, b:['p:🔑 Get a setup link','r:🚪 Sign everyone out']},
+ tip:'It only opens on devices signed in to the cartel\'s Tailscale. Anyone else, including people on the same network, just sees "not found". 5 wrong passwords lock that device out for 15 minutes.'},
 {id:'api', n:'/api', cat:'Admin', who:T, where:'any channel, then DMs', s:'See, add, rename or remove the bot\'s API keys.',
  d:'Everything happens in a private DM panel, so keys are never shown in a channel.',
  ex:{priv:1, msg:'📬 Sent you the API key panel by DM.'}},
